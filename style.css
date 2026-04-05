@@ -1,0 +1,185 @@
+:root {
+  color-scheme: dark;
+  --bg: #07111f;
+  --bg2: #0d1b2e;
+  --card: rgba(12, 23, 41, 0.78);
+  --line: rgba(167, 212, 255, 0.14);
+  --text: #eff7ff;
+  --muted: #93aeca;
+  --accent: #7cf5c9;
+  --accent2: #7caeff;
+  --warn: #ffd56a;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(124, 245, 201, 0.18), transparent 30%),
+    radial-gradient(circle at top right, rgba(124, 174, 255, 0.18), transparent 26%),
+    linear-gradient(160deg, var(--bg), var(--bg2));
+}
+
+.app-shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 40px 0 56px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.eyebrow,
+.label,
+.chip {
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  line-height: 0.95;
+  margin: 12px 0 16px;
+}
+
+.lede {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.status-card,
+.panel {
+  border: 1px solid var(--line);
+  background: var(--card);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.28);
+}
+
+.status-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 18px 20px;
+  border-radius: 20px;
+  min-width: 240px;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 20px var(--accent);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+}
+
+.panel {
+  border-radius: 28px;
+  padding: 22px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+button {
+  border: 0;
+  color: #05111b;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.price-card {
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.price-card .symbol {
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.price-card .value {
+  margin-top: 12px;
+  font-size: 1.8rem;
+}
+
+.price-card .delta {
+  margin-top: 8px;
+  color: var(--warn);
+}
+
+.commentary {
+  display: flex;
+  flex-direction: column;
+}
+
+.commentary-text {
+  flex: 1;
+  color: var(--text);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  padding: 10px 0 18px;
+}
+
+.oracle-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 880px) {
+  .hero,
+  .dashboard {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .hero {
+    align-items: start;
+  }
+
+  .price-grid {
+    grid-template-columns: 1fr;
+  }
+}
